@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAKP Character Database</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        body {
+            background-color: #000;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        .font-eq {
+            font-family: 'IBM Plex Mono', monospace;
+        }
+        
+        /* --- Orange Theme (Default) --- */
+        body.theme-orange {
+            background-image: linear-gradient(rgba(255,153,0,0.1) 1px, transparent 1px);
+            background-size: 1px 3px;
+            color: #ff9900;
+        }
+        .theme-orange .eq-box {
+            background-color: rgba(0,0,0,0.6);
+            border: 2px solid #ff9900;
+            box-shadow: 0 0 15px rgba(255, 153, 0, 0.4);
+        }
+        .theme-orange .eq-button { background-color: transparent; border: 1px solid #ff9900; color: #ff9900; }
+        .theme-orange .eq-button:hover, .theme-orange .eq-button.active { background-color: #ff9900; color: #000; }
+        .theme-orange .eq-button:disabled { border-color: #555; color: #555; }
+        .theme-orange ::-webkit-scrollbar-thumb { background: #ff9900; }
+        .theme-orange .eq-input { border: 1px solid #ff9900; color: #ff9900; background-color: #111; }
+        .theme-orange select option { background-color: #111; color: #ff9900; }
+        .theme-orange .chart-bar { background-color: #ff9900; }
+        .theme-orange .stat-higher { color: #00ff00; }
+        .theme-orange .stat-lower { color: #ff0000; }
+        .theme-orange .stat-equal { color: #ff9900; }
+        .theme-orange a { color: #ffff00; }
+        .theme-orange a:hover { background-color: #ffff00; color: #000; }
+        .theme-orange thead { background-color: #221a00; }
+        .theme-orange .winner-display { color: #ffff00; }
+        .theme-orange .critical-hit { color: #ff0000; }
+        .theme-orange .checkbox-custom { border-color: #ff9900; }
+        .theme-orange .checkbox-custom:checked { background-color: #ff9900; }
+
+        
+        /* --- Green Theme --- */
+        body.theme-green { color: #00FF00; background-image: linear-gradient(rgba(0, 255, 0, 0.1) 1px, transparent 1px); background-size: 1px 3px;}
+        .theme-green .eq-box { border-color: #00FF00; box-shadow: 0 0 15px rgba(0, 255, 0, 0.4); }
+        .theme-green .eq-button { border-color: #00FF00; color: #00FF00; }
+        .theme-green .eq-button:hover, .theme-green .eq-button.active { background-color: #00FF00; color: #000; }
+        .theme-green .eq-button:disabled { border-color: #005500; color: #005500; }
+        .theme-green ::-webkit-scrollbar-thumb { background: #00FF00; }
+        .theme-green .eq-input { border-color: #00FF00; color: #00FF00; background-color: #002200; }
+        .theme-green select option { background-color: #002200; color: #00FF00; }
+        .theme-green .chart-bar { background-color: #00FF00; }
+        .theme-green .stat-higher { color: #99FF99; }
+        .theme-green .stat-lower { color: #FF5555; }
+        .theme-green .stat-equal { color: #00FF00; }
+        .theme-green a { color: #99FF99; }
+        .theme-green a:hover { background-color: #99FF99; color: #000; }
+        .theme-green thead { background-color: #002200; }
+        .theme-green .winner-display { color: #99FF99; }
+        .theme-green .critical-hit { color: #FFFFFF; }
+        .theme-green .checkbox-custom { border-color: #00FF00; }
+        .theme-green .checkbox-custom:checked { background-color: #00FF00; }
+
+
+        /* --- CGA Theme --- */
+        body.theme-cga { color: #FFFFFF; background-image: none; background-color: #0000AA; }
+        .theme-cga .eq-box { border-color: #55FFFF; box-shadow: none; background-color: #000000; }
+        .theme-cga .eq-button { border-color: #55FFFF; color: #55FFFF; }
+        .theme-cga .eq-button:hover, .theme-cga .eq-button.active { background-color: #55FFFF; color: #000000; }
+        .theme-cga .eq-button:disabled { border-color: #555555; color: #555555; }
+        .theme-cga ::-webkit-scrollbar-thumb { background: #55FFFF; }
+        .theme-cga .eq-input { border-color: #55FFFF; color: #FFFFFF; background-color: #000000; }
+        .theme-cga select option { background-color: #000000; color: #FFFFFF; }
+        .theme-cga .chart-bar { background-color: #55FFFF; }
+        .theme-cga .stat-higher { color: #55FFFF; }
+        .theme-cga .stat-lower { color: #FF55FF; }
+        .theme-cga .stat-equal { color: #FFFFFF; }
+        .theme-cga a { color: #FFFF55; }
+        .theme-cga a:hover { background-color: #FFFF55; color: #000000; }
+        .theme-cga thead { background-color: #000000; }
+        .theme-cga .winner-display { color: #FFFF55; }
+        .theme-cga .critical-hit { color: #FF5555; }
+        .theme-cga .checkbox-custom { border-color: #55FFFF; }
+        .theme-cga .checkbox-custom:checked { background-color: #55FFFF; }
+
+
+        .eq-button:disabled:hover { background-color: transparent; }
+        
+        table { border-collapse: collapse; }
+        th, td { border: 1px solid rgba(255, 153, 0, 0.4); }
+        .theme-green th, .theme-green td { border: 1px solid rgba(0, 255, 0, 0.4); }
+        .theme-cga th, .theme-cga td { border: 1px solid rgba(85, 255, 255, 0.4); }
+
+        .sortable-header { cursor: pointer; }
+        .sortable-header:hover { background-color: rgba(255, 153, 0, 0.1); }
+        .theme-green .sortable-header:hover { background-color: rgba(0, 255, 0, 0.1); }
+        .theme-cga .sortable-header:hover { background-color: rgba(85, 255, 255, 0.1); }
+
+        .sortable-header.asc::after,
+        .sortable-header.desc::after { display: inline-block; margin-left: 0.5em; }
+        .sortable-header.asc::after { content: '▲'; }
+        .sortable-header.desc::after { content: '▼'; }
+        
+        #battle-canvas { background-color: #080808; border: 1px solid #ff9900; width: 100%; height: 200px; }
+        .theme-green #battle-canvas { border-color: #00FF00; }
+        .theme-cga #battle-canvas { border-color: #55FFFF; }
+        
+        #fight-log { height: 150px; overflow-y: auto; border: 1px solid #ff9900; padding: 0.5rem; background-color: #111; }
+        .theme-green #fight-log { border-color: #00FF00; }
+        .theme-cga #fight-log { border-color: #55FFFF; }
+
+        .checkbox-custom {
+            appearance: none;
+            -webkit-appearance: none;
+            height: 1em;
+            width: 1em;
+            border-width: 1px;
+            display: inline-block;
+            vertical-align: middle;
+            position: relative;
+        }
+
+        .checkbox-custom:checked::after {
+            content: 'X';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            color: #000;
+            font-size: 0.8em;
+            line-height: 1;
+        }
+        
+    </style>
+</head>
+<body class="p-4 md:p-8 theme-orange">
+
+    <div class="max-w-6xl mx-auto eq-box p-4 md:p-6">
+        <!-- Header and Navigation -->
+        <header class="mb-6 flex flex-col md:flex-row md:items-center md:justify-between">
+            <div class="flex justify-between items-center mb-4 md:mb-0 md:order-2">
+                 <div class="flex items-center">
+                    <label for="server-selector" class="font-eq text-lg mr-2">Server:</label>
+                    <select id="server-selector" class="eq-input p-1 rounded-none">
+                        <option value="TAKP">TAKP</option>
+                        <option value="TLP">TLP</option>
+                    </select>
+                </div>
+                <div class="flex items-center ml-4">
+                    <label for="theme-selector" class="font-eq text-lg mr-2">Theme:</label>
+                    <select id="theme-selector" class="eq-input p-1 rounded-none">
+                        <option value="theme-orange">Orange</option>
+                        <option value="theme-green">Green</option>
+                        <option value="theme-cga">CGA</option>
+                    </select>
+                </div>
+            </div>
+            <div class="text-center md:order-1 md:text-left">
+                <h1 class="main-title font-eq text-4xl md:text-5xl tracking-wider">The Al'Kabor Project</h1>
+                <p class="text-lg">Character & Item Database</p>
+                <p id="last-updated" class="text-sm mt-1 opacity-70"></p>
+            </div>
+        </header>
+
+        <nav class="flex justify-center gap-2 md:gap-4 mb-6 flex-wrap">
+            <button id="nav-search" class="eq-button active px-6 py-2 rounded-none font-eq text-lg">[ Item Search ]</button>
+            <button id="nav-analytics" class="eq-button px-6 py-2 rounded-none font-eq text-lg">[ Analytics ]</button>
+            <button id="nav-experimental" class="eq-button px-6 py-2 rounded-none font-eq text-lg">[ Experimental ]</button>
+            <button id="nav-leaderboards" class="eq-button px-6 py-2 rounded-none font-eq text-lg">[ Leaderboards ]</button>
+            <button id="nav-fight" class="eq-button px-6 py-2 rounded-none font-eq text-lg">[ /duel ]</button>
+        </nav>
+
+        <main>
+            <!-- Search Page -->
+            <div id="page-search">
+                <div class="eq-box p-4 mb-6">
+                    <h2 class="font-eq text-2xl mb-4 text-center">> Find an Item</h2>
+                    <div class="flex flex-col md:flex-row gap-4 justify-center">
+                        <input type="text" id="search-input" list="item-suggestions" placeholder="Enter item name..." class="eq-input w-full md:w-1/2 p-2 rounded-none focus:outline-none">
+                        <datalist id="item-suggestions"></datalist>
+                        <button id="search-button" class="eq-button px-8 py-2 rounded-none font-eq text-lg">Search</button>
+                    </div>
+                </div>
+                
+                <div id="loading-state" class="text-center py-8">
+                    <p class="text-xl">> Loading database...</p>
+                    <p>> Stand by.</p>
+                </div>
+                
+                <div id="results-container" class="hidden">
+                     <p id="results-summary" class="text-center mb-4"></p>
+                    <div class="eq-box p-2 max-h-[60vh] overflow-y-auto">
+                        <table class="w-full">
+                            <thead id="search-results-thead" class="sticky top-0">
+                                <!-- Header generated dynamically by JS -->
+                            </thead>
+                            <tbody id="results-body">
+                                <!-- Results will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Page -->
+            <div id="page-analytics" class="hidden">
+                 <div id="analytics-content" class="space-y-6">
+                     <!-- Analytics content will be generated here -->
+                 </div>
+            </div>
+
+            <!-- Experimental Page -->
+            <div id="page-experimental" class="hidden">
+                <div class="eq-box p-4 mb-6">
+                    <h2 class="font-eq text-2xl text-center mb-4">> Character Lookup & Compare</h2>
+                    <div class="flex flex-col md:flex-row gap-4 justify-center">
+                        <input type="text" id="char-search-input" list="character-suggestions" placeholder="Enter character name..." class="eq-input w-full md:w-1/2 p-2 rounded-none focus:outline-none">
+                        <datalist id="character-suggestions"></datalist>
+                        <button id="char-search-button" class="eq-button px-8 py-2 rounded-none font-eq text-lg">Find</button>
+                    </div>
+                </div>
+                <div id="char-display-area" class="space-y-6"></div>
+            </div>
+
+             <!-- Leaderboards Page -->
+            <div id="page-leaderboards" class="hidden">
+                 <div id="leaderboards-content" class="space-y-6">
+                     <!-- Leaderboards content will be generated here -->
+                 </div>
+            </div>
+            
+             <!-- Fight Page -->
+            <div id="page-fight" class="hidden">
+                 <div class="eq-box p-4 mb-6">
+                     <h2 class="font-eq text-2xl text-center mb-4">> Character Battle</h2>
+                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                         <!-- Player 1 -->
+                         <div class="text-center">
+                             <label for="player1-input" class="font-eq text-xl block mb-2">Player 1</label>
+                             <input type="text" id="player1-input" list="character-suggestions" placeholder="Enter character name..." class="eq-input w-full p-2 rounded-none">
+                             <button id="random1-button" class="eq-button w-full mt-2">Random</button>
+                         </div>
+                         
+                         <!-- Fight Button -->
+                         <div class="text-center">
+                             <button id="fight-button" class="eq-button w-full text-2xl font-bold py-4">FIGHT!</button>
+                         </div>
+
+                         <!-- Player 2 -->
+                         <div class="text-center">
+                              <label for="player2-input" class="font-eq text-xl block mb-2">Player 2</label>
+                              <input type="text" id="player2-input" list="character-suggestions" placeholder="Enter character name..." class="eq-input w-full p-2 rounded-none">
+                              <button id="random2-button" class="eq-button w-full mt-2">Random</button>
+                         </div>
+                     </div>
+                 </div>
+                 
+                 <div id="fight-arena" class="hidden">
+                     <canvas id="battle-canvas"></canvas>
+                     <div id="fight-log" class="mt-4 font-mono text-sm"></div>
+                     <div id="winner-display" class="text-center text-4xl font-eq mt-4"></div>
+                 </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module">
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+          apiKey: "AIzaSyD5FNNX4absTWYHKjJyoc2EqgNMujcyg6Q",
+          authDomain: "takp-inventory-lookup.firebaseapp.com",
+          projectId: "takp-inventory-lookup",
+          storageBucket: "takp-inventory-lookup.firebasestorage.app",
+          messagingSenderId: "466418260749",
+          appId: "1:466418260749:web:4a30b1e8856763ac76ee44",
+          measurementId: "G-TJH04DZ2W0"
+        };
+
+        // Import the functions you need from the SDKs
+        const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+        const { getAnalytics } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js');
+        const { getStorage, ref, getDownloadURL } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js');
+      
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        // Initialize Analytics and start sending data
+        const analytics = getAnalytics(app);
+
+        // --- DOM Elements ---
+        const navSearch = document.getElementById('nav-search');
+        const navAnalytics = document.getElementById('nav-analytics');
+        const navExperimental = document.getElementById('nav-experimental');
+        const navLeaderboards = document.getElementById('nav-leaderboards');
+        const navFight = document.getElementById('nav-fight');
+        const lastUpdatedEl = document.getElementById('last-updated');
+        const themeSelector = document.getElementById('theme-selector');
+        const serverSelector = document.getElementById('server-selector');
+
+        const pageSearch = document.getElementById('page-search');
+        const pageAnalytics = document.getElementById('page-analytics');
+        const pageExperimental = document.getElementById('page-experimental');
+        const pageLeaderboards = document.getElementById('page-leaderboards');
+        const pageFight = document.getElementById('page-fight');
+
+        const searchInput = document.getElementById('search-input');
+        const searchButton = document.getElementById('search-button');
+        const itemSuggestions = document.getElementById('item-suggestions');
+        const resultsContainer = document.getElementById('results-container');
+        const resultsBody = document.getElementById('results-body');
+        const searchResultsThead = document.getElementById('search-results-thead');
+        const resultsSummary = document.getElementById('results-summary');
+        const loadingState = document.getElementById('loading-state');
+        const analyticsContent = document.getElementById('analytics-content');
+        const charSearchInput = document.getElementById('char-search-input');
+        const charSearchButton = document.getElementById('char-search-button');
+        const characterSuggestions = document.getElementById('character-suggestions');
+        const charDisplayArea = document.getElementById('char-display-area');
+        const leaderboardsContent = document.getElementById('leaderboards-content');
+
+        // Fight page elements
+        const player1Input = document.getElementById('player1-input');
+        const player2Input = document.getElementById('player2-input');
+        const random1Button = document.getElementById('random1-button');
+        const random2Button = document.getElementById('random2-button');
+        const fightButton = document.getElementById('fight-button');
+        const fightArena = document.getElementById('fight-arena');
+        const battleCanvas = document.getElementById('battle-canvas');
+        const fightLog = document.getElementById('fight-log');
+        const winnerDisplay = document.getElementById('winner-display');
+        const ctx = battleCanvas.getContext('2d');
+
+        // --- Data Storage ---
+        let characters = {};
+        let inventory = [];
+        let itemNames = new Set();
+        let characterInventories = {};
+        let characterDataForAnalytics = [];
+        let characterNameMap = new Map();
+        let characterArray = [];
+        let characterClasses = new Set();
+        let selectedChar1 = null;
+        let selectedChar2 = null;
+        let currentItemSearchResults = [];
+        let currentAnalyticsComboData = [];
+        let currentLeaderboardData = [];
+        
+        // --- Sort State ---
+        let itemSearchSort = { key: 'itemName', direction: 'asc' };
+        let analyticsComboSort = { key: 'count', direction: 'desc' };
+        let leaderboardSort = { key: 'metric', direction: 'desc' };
+        
+        let animationFrameId;
+
+        const serverFiles = {
+            TAKP: 'TAKP',
+            TLP: 'TAKPTLP'
+        };
+
+        const statLabels = {
+            level: 'Level', hp_max_total: 'Max HP', mana_max_total: 'Max Mana', ac_total: 'AC', atk_total: 'Attack',
+            STR_total: 'STR', STA_total: 'STA', AGI_total: 'AGI', DEX_total: 'DEX', 
+            CHA_total: 'CHA', INT_total: 'INT', WIS_total: 'WIS',
+            MR_total: 'Magic Resist', FR_total: 'Fire Resist', CR_total: 'Cold Resist',
+            PR_total: 'Poison Resist', DR_total: 'Disease Resist',
+            hp_regen_resting_total: 'HP Regen', mana_regen_sitting_total: 'Mana Regen',
+            aa_points_spent: 'AAs Spent', aa_points_unspent: 'AAs Unspent'
+        };
+        const statsToDisplay = Object.keys(statLabels);
+
+        const leaderboardMetrics = {
+            aa_points_spent: 'AAs Spent',
+            hp_max_total: 'Max HP',
+            mana_max_total: 'Max Mana',
+            ac_total: 'AC',
+            atk_total: 'Attack',
+            STR_total: 'Strength',
+            WIS_total: 'Wisdom',
+            INT_total: 'Intelligence',
+            DEX_total: 'Dexterity',
+            AGI_total: 'Agility',
+            CHA_total: 'Charisma',
+            weight: 'Weight',
+            MR_total: 'Magic Resist',
+            FR_total: 'Fire Resist',
+            CR_total: 'Cold Resist',
+            DR_total: 'Disease Resist',
+            PR_total: 'Poison Resist',
+            average_resists: 'Resists (Avg)',
+            all_resists: 'All Resists',
+            arbitrary_max: 'Arbitrary Max',
+            damage_shield_item: 'Damage Shield'
+        };
+
+        // --- Data Fetching and Parsing ---
+        async function loadAndParseData(url, expectedHeader) {
+            try {
+                const response = await fetch(url);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                
+                const lastModified = response.headers.get('Last-Modified');
+                const text = await response.text();
+                const lines = text.trim().split('\n');
+                const header = lines.shift().trim().split('\t');
+                
+                if (header[0] !== expectedHeader) {
+                    console.error(`Unexpected file format for ${url}. Expected header to start with '${expectedHeader}'`);
+                    return { data: [], lastModified: null };
+                }
+
+                const data = lines.map(line => {
+                    const values = line.trim().split('\t');
+                    const entry = {};
+                    header.forEach((key, index) => { entry[key] = values[index]; });
+                    return entry;
+                });
+                return { data, lastModified };
+            } catch (error) {
+                console.error(`Failed to load or parse ${url}:`, error);
+                loadingState.innerHTML = `<p class="text-xl text-red-400">> Error loading data from ${url}.</p><p>> Please check console for details.</p>`;
+                return { data: [], lastModified: null };
+            }
+        }
+
+        // --- Main Initialization & Data Loading ---
+        async function loadServerData(serverName) {
+            loadingState.classList.remove('hidden');
+            [pageSearch, pageAnalytics, pageExperimental, pageLeaderboards, pageFight].forEach(p => p.classList.add('hidden'));
+
+            // Reset all data structures
+            characters = {};
+            inventory = [];
+            itemNames = new Set();
+            characterInventories = {};
+            characterDataForAnalytics = [];
+            characterNameMap = new Map();
+            characterArray = [];
+            characterClasses = new Set();
+
+            // 1. Initialize Firebase Storage and get a reference to your bucket
+            const storage = getStorage(app); // 'app' is your initialized Firebase app
+
+            // 2. Define the file names
+            const filePrefix = serverFiles[serverName];
+            const characterFileName = `${filePrefix}_character.txt`;
+            const inventoryFileName = `${filePrefix}_character_inventory.txt`;
+
+            try {
+                // 3. Get the public download URLs for the files from Firebase Storage
+                const characterFileUrl = await getDownloadURL(ref(storage, characterFileName));
+                const inventoryFileUrl = await getDownloadURL(ref(storage, inventoryFileName));
+
+                // 4. Use these new URLs to fetch your data
+                const { data: characterData } = await loadAndParseData(characterFileUrl, 'name');
+                const { data: inventoryData, lastModified } = await loadAndParseData(inventoryFileUrl, 'id');
+            
+                if (characterData.length === 0 || inventoryData.length === 0) {
+                     loadingState.innerHTML = `<p class="text-xl text-red-400">> Failed to load data for ${serverName}.</p><p>> Please ensure files exist and try again.</p>`;
+                     return;
+                }
+
+                if (lastModified) {
+                    const date = new Date(lastModified);
+                    const options = { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' };
+                    lastUpdatedEl.textContent = `Database Last Updated: ${date.toLocaleString('en-US', options)}`;
+                } else {
+                     lastUpdatedEl.textContent = '';
+                }
+                
+                characterDataForAnalytics = characterData;
+                characterArray = characterData;
+                characterData.forEach(char => {
+                    characters[char.id] = { name: char.name, lastName: char.last_name || '' };
+                    characterNameMap.set(char.name.toLowerCase(), char);
+                    if (char.class) characterClasses.add(char.class);
+                });
+
+                inventory = inventoryData;
+                inventoryData.forEach(item => { 
+                    if (item.item_name) itemNames.add(item.item_name);
+                    if (!characterInventories[item.id]) {
+                        characterInventories[item.id] = [];
+                    }
+                    characterInventories[item.id].push(item);
+                });
+
+                const sortedItems = Array.from(itemNames).sort();
+                itemSuggestions.innerHTML = sortedItems.map(name => `<option value="${name}"></option>`).join('');
+
+                const sortedChars = Array.from(characterNameMap.values()).map(c => c.name).sort();
+                characterSuggestions.innerHTML = sortedChars.map(name => `<option value="${name}"></option>`).join('');
+                
+                generateAnalytics();
+                setupLeaderboardPage();
+                
+                loadingState.classList.add('hidden');
+                switchPage('search'); // Show default page after loading
+            } catch (error) {
+                // Add better error handling for storage issues
+                console.error("Error fetching data from Firebase Storage:", error);
+                loadingState.innerHTML = `<p class="text-xl text-red-400">> Error loading data from Storage.</p><p>> Check that files exist and Storage Rules are correct.</p>`;
+            }
+        }
+
+        // --- Sorting and Rendering Logic ---
+        function sortData(data, sortInfo) {
+            const { key, direction } = sortInfo;
+            const dir = direction === 'asc' ? 1 : -1;
+            
+            return [...data].sort((a, b) => {
+                let valA = a[key];
+                let valB = b[key];
+                
+                const numA = parseFloat(valA);
+                const numB = parseFloat(valB);
+
+                if (!isNaN(numA) && !isNaN(numB)) {
+                    valA = numA;
+                    valB = numB;
+                }
+
+                if (valA < valB) return -1 * dir;
+                if (valA > valB) return 1 * dir;
+                return 0;
+            });
+        }
+        
+        function updateSortIndicators(theadElement, sortInfo) {
+            theadElement.querySelectorAll('.sortable-header').forEach(th => {
+                th.classList.remove('asc', 'desc');
+                if (th.dataset.sortKey === sortInfo.key) {
+                    th.classList.add(sortInfo.direction);
+                }
+            });
+        }
+        
+        function createMageloLink(characterName) {
+            let baseUrl = `https://www.takproject.net/magelo/character.php?char=${characterName}`;
+            if (serverSelector.value === 'TLP') {
+                baseUrl += '&tlp=1';
+            }
+            return baseUrl;
+        }
+
+        // --- Search Functionality ---
+        function performSearch() {
+            const searchTerm = searchInput.value.trim().toLowerCase();
+            if (!searchTerm) return;
+            
+            const matches = inventory.filter(item => 
+                item.item_name && item.item_name.toLowerCase().includes(searchTerm)
+            );
+
+            const groupedResults = {};
+            matches.forEach(item => {
+                const key = `${item.id}-${item.item_name}`;
+                if (!groupedResults[key]) {
+                    const char = characters[item.id];
+                    groupedResults[key] = { 
+                        id: item.id, 
+                        itemName: item.item_name,
+                        characterName: char ? `${char.name} ${char.lastName}`.trim() : 'Unknown',
+                        charNameOnly: char ? char.name : '',
+                        itemId: item.item_id, 
+                        count: 0
+                    };
+                }
+                groupedResults[key].count++;
+            });
+            
+            currentItemSearchResults = Object.values(groupedResults);
+            resultsSummary.textContent = `> Found ${currentItemSearchResults.length} unique stacks from ${matches.length} total items.`;
+            renderItemSearchResults();
+        }
+
+        function renderItemSearchResults() {
+            const showCountColumn = currentItemSearchResults.some(item => item.count > 1);
+
+            // Dynamically build the header
+            searchResultsThead.innerHTML = '';
+            const headerRow = document.createElement('tr');
+            let headerHTML = `
+                <th class="p-2 text-left font-eq text-lg sortable-header" data-sort-key="itemName">Item Name</th>
+                <th class="p-2 text-left font-eq text-lg sortable-header" data-sort-key="characterName">Character</th>
+            `;
+            if (showCountColumn) {
+                headerHTML += `<th class="p-2 text-left font-eq text-lg sortable-header" data-sort-key="count">Count</th>`;
+            }
+            headerRow.innerHTML = headerHTML;
+            searchResultsThead.appendChild(headerRow);
+            
+            // Sort and render the body
+            resultsBody.innerHTML = '';
+            const sortedResults = sortData(currentItemSearchResults, itemSearchSort);
+            updateSortIndicators(searchResultsThead, itemSearchSort);
+            
+            const resultsToShow = sortedResults;
+
+            resultsToShow.forEach(entry => {
+                const row = document.createElement('tr');
+                
+                const itemNameCell = document.createElement('td');
+                itemNameCell.className = 'p-2';
+                const itemLink = document.createElement('a');
+                itemLink.href = `https://www.takproject.net/allaclone/item.php?id=${entry.itemId}`;
+                itemLink.textContent = entry.itemName;
+                itemLink.target = '_blank';
+                itemLink.rel = 'noopener noreferrer';
+                itemNameCell.appendChild(itemLink);
+                row.appendChild(itemNameCell);
+
+                const charNameCell = document.createElement('td');
+                charNameCell.className = 'p-2';
+                if (entry.charNameOnly) {
+                    const mageloLink = document.createElement('a');
+                    mageloLink.href = createMageloLink(entry.charNameOnly);
+                    mageloLink.textContent = entry.characterName;
+                    mageloLink.target = '_blank';
+                    mageloLink.rel = 'noopener noreferrer';
+                    charNameCell.appendChild(mageloLink);
+                } else {
+                    charNameCell.textContent = 'Unknown';
+                }
+                row.appendChild(charNameCell);
+
+                if (showCountColumn) {
+                    const countCell = document.createElement('td');
+                    countCell.className = 'p-2';
+                    countCell.textContent = entry.count;
+                    row.appendChild(countCell);
+                }
+                resultsBody.appendChild(row);
+            });
+            resultsContainer.classList.remove('hidden');
+        }
+
+        // --- Analytics Functionality ---
+        function generateAnalytics() {
+            analyticsContent.innerHTML = ''; // Clear previous content on re-generation
+            setupComboAnalytics();
+            setupDemographicsUI();
+            updateDemographicCharts(1);
+        }
+
+        function setupComboAnalytics() {
+            const container = document.createElement('div');
+            container.id = 'combo-analytics-container';
+            container.className = 'space-y-6';
+
+            let optionsHTML = '';
+            for (let i = 1; i <= 65; i++) {
+                optionsHTML += `<option value="${i}">${i}</option>`;
+            }
+
+            container.innerHTML = `
+                <div class="eq-box p-4 text-center">
+                    <h2 class="font-eq text-2xl mb-4">> C-C-C-COMBO SUMMARY</h2>
+                    <div class="flex items-center justify-center gap-4 mb-6">
+                        <label for="combo-level-filter" class="font-eq text-lg">Min Level:</label>
+                        <select id="combo-level-filter" class="eq-input p-2 rounded-none">${optionsHTML}</select>
+                    </div>
+                    <div id="combo-summary-content" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Summary content will be injected here -->
+                    </div>
+                </div>
+                <div id="combo-table-container" class="eq-box p-2 max-h-[60vh] overflow-y-auto">
+                     <table class="w-full">
+                        <thead class="sticky top-0">
+                            <tr>
+                                <th class="p-2 text-left font-eq text-lg sortable-header" data-sort-key="combo">Race/Class/Deity</th>
+                                <th class="p-2 text-right font-eq text-lg sortable-header" data-sort-key="count">Count</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            `;
+            analyticsContent.appendChild(container);
+            
+            document.getElementById('combo-level-filter').addEventListener('change', (e) => {
+                updateComboAnalyticsDisplay(parseInt(e.target.value, 10));
+            });
+            
+            container.querySelector('#combo-table-container thead').querySelectorAll('.sortable-header').forEach(th => {
+                th.addEventListener('click', () => {
+                    const key = th.dataset.sortKey;
+                    if (analyticsComboSort.key === key) {
+                        analyticsComboSort.direction = analyticsComboSort.direction === 'asc' ? 'desc' : 'asc';
+                    } else {
+                        analyticsComboSort.key = key;
+                        analyticsComboSort.direction = 'desc';
+                    }
+                    renderComboTableBody(); // Just re-render the body on sort
+                });
+            });
+
+            updateComboAnalyticsDisplay(1); // Initial population
+        }
+        
+        function updateComboAnalyticsDisplay(minLevel) {
+            const filteredChars = characterDataForAnalytics.filter(char => parseInt(char.level, 10) >= minLevel);
+
+            const comboCounts = {};
+            filteredChars.forEach(char => {
+                const comboKey = `${char.race}/${char.class}/${char.deity}`;
+                comboCounts[comboKey] = (comboCounts[comboKey] || 0) + 1;
+            });
+
+            const findExtremes = (counts) => {
+                const sorted = Object.entries(counts).sort(([, a], [, b]) => b - a);
+                if (!sorted.length) return { most: null, least: null };
+                return {
+                    most: { name: sorted[0][0], count: sorted[0][1] },
+                    least: { name: sorted[sorted.length - 1][0], count: sorted[sorted.length - 1][1] }
+                };
+            };
+            const comboExtremes = findExtremes(comboCounts);
+            
+            currentAnalyticsComboData = Object.entries(comboCounts).map(([combo, count]) => ({ combo, count }));
+            
+            // Update Summary
+            const summaryContainer = document.getElementById('combo-summary-content');
+            if (comboExtremes.most && comboExtremes.least) {
+                 summaryContainer.innerHTML = `
+                    <div>
+                        <h3 class="font-eq text-xl">> Most Common</h3>
+                        <p class="font-bold text-lg mt-2">${comboExtremes.most.name}</p>
+                        <p class="text-2xl">${comboExtremes.most.count.toLocaleString()} Characters</p>
+                    </div>
+                    <div>
+                        <h3 class="font-eq text-xl">> Least Common</h3>
+                        <p class="font-bold text-lg mt-2">${comboExtremes.least.name}</p>
+                        <p class="text-2xl">${comboExtremes.least.count.toLocaleString()} Character(s)</p>
+                    </div>
+                `;
+            } else {
+                summaryContainer.innerHTML = `<div class="col-span-2"><p>> No data for this level.</p></div>`;
+            }
+
+            // Update Table
+            renderComboTableBody();
+        }
+        
+        function renderComboTableBody() {
+            const container = document.getElementById('combo-table-container');
+            if (!container) return;
+            const table = container.querySelector('table');
+            const tbody = table.querySelector('tbody');
+            const thead = table.querySelector('thead');
+            tbody.innerHTML = '';
+            
+            const sortedData = sortData(currentAnalyticsComboData, analyticsComboSort);
+            updateSortIndicators(thead, analyticsComboSort);
+            
+            sortedData.forEach(({combo, count}) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td class="p-2">${combo}</td><td class="p-2 text-right font-bold">${count.toLocaleString()}</td>`;
+                tbody.appendChild(row);
+            });
+        }
+
+        function setupDemographicsUI() {
+            const container = document.createElement('div');
+            container.className = 'eq-box p-4 mt-6';
+
+            let optionsHTML = '';
+            for (let i = 1; i <= 65; i++) {
+                optionsHTML += `<option value="${i}">${i}</option>`;
+            }
+
+            container.innerHTML = `
+                <h2 class="font-eq text-2xl text-center mb-4">> Character Demographics</h2>
+                <div class="flex items-center justify-center gap-4 mb-6">
+                    <label for="level-filter" class="font-eq text-lg">Min Level:</label>
+                    <select id="level-filter" class="eq-input p-2 rounded-none">${optionsHTML}</select>
+                </div>
+                <div id="demographics-charts" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div id="race-chart-container"></div>
+                    <div id="class-chart-container"></div>
+                    <div id="deity-chart-container"></div>
+                </div>
+            `;
+            analyticsContent.appendChild(container);
+
+            document.getElementById('level-filter').addEventListener('change', (e) => {
+                updateDemographicCharts(parseInt(e.target.value, 10));
+            });
+        }
+        
+        function updateDemographicCharts(minLevel) {
+            const filteredChars = characterDataForAnalytics.filter(char => parseInt(char.level, 10) >= minLevel);
+
+            const raceCounts = {}, classCounts = {}, deityCounts = {};
+            filteredChars.forEach(char => {
+                raceCounts[char.race] = (raceCounts[char.race] || 0) + 1;
+                classCounts[char.class] = (classCounts[char.class] || 0) + 1;
+                deityCounts[char.deity] = (deityCounts[char.deity] || 0) + 1;
+            });
+            
+            renderChart('Races', raceCounts, 'race-chart-container');
+            renderChart('Classes', classCounts, 'class-chart-container');
+            renderChart('Deities', deityCounts, 'deity-chart-container');
+        }
+        
+        function renderChart(title, data, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const sortedData = Object.entries(data).sort(([, a], [, b]) => b - a);
+            const maxValue = sortedData.length > 0 ? sortedData[0][1] : 0;
+            let chartHTML = `<h3 class="font-eq text-xl text-center mb-2">> ${title}</h3><div class="space-y-1 text-lg">`;
+            if (maxValue > 0) {
+                sortedData.forEach(([name, count]) => {
+                    const percentage = (count / maxValue) * 100;
+                    chartHTML += `
+                        <div class="flex items-center">
+                            <div class="w-1/3 truncate pr-2 text-right">${name}:</div>
+                            <div class="w-2/3 relative h-6">
+                                 <div class="chart-bar h-full absolute top-0 left-0" style="width: ${percentage}%; min-width: 2.5em;"></div>
+                                 <span class="font-bold absolute top-0 left-2 h-full flex items-center text-black">${count.toLocaleString()}</span>
+                            </div>
+                        </div>`;
+                });
+            } else { chartHTML += `<p class="text-center">> No data for this level.</p>`; }
+            chartHTML += `</div>`;
+            container.innerHTML = chartHTML;
+        }
+
+        // --- Experimental Page Functionality ---
+        function performCharacterSearch() {
+            const charName = charSearchInput.value.trim().toLowerCase();
+            const character = characterNameMap.get(charName);
+            charDisplayArea.innerHTML = '';
+            if (character) {
+                selectedChar1 = character;
+                selectedChar2 = null;
+                displayCharacterStats(character);
+            } else {
+                selectedChar1 = null;
+                charDisplayArea.innerHTML = `<p class="text-center">> Character not found.</p>`;
+            }
+        }
+
+        function displayCharacterStats(character) {
+            let statHTML = '<div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-4">';
+            statsToDisplay.forEach(statKey => {
+                statHTML += `
+                    <div class="text-center">
+                        <p class="font-eq">${statLabels[statKey]}</p>
+                        <p class="text-2xl font-bold">${character[statKey] || '0'}</p>
+                    </div>`;
+            });
+            statHTML += '</div>';
+
+            const container = document.createElement('div');
+            container.className = 'eq-box p-4';
+            container.innerHTML = `
+                <h3 class="font-eq text-3xl text-center mb-4">${character.name}</h3>
+                <p class="text-center mb-6 text-lg">Level ${character.level} ${character.race} ${character.class}</p>
+                ${statHTML}`;
+            
+            const compareContainer = document.createElement('div');
+            compareContainer.className = 'eq-box p-4 mt-6';
+            compareContainer.innerHTML = `
+                <h3 class="font-eq text-2xl text-center mb-4">> Compare With...</h3>
+                <div class="flex flex-col md:flex-row gap-4 justify-center">
+                    <input type="text" id="char2-search-input" list="character-suggestions" placeholder="Enter character name..." class="eq-input w-full md:w-1/2 p-2 rounded-none">
+                    <button id="compare-button" class="eq-button px-8 py-2 rounded-none font-eq text-lg">Compare</button>
+                </div>`;
+            charDisplayArea.appendChild(container);
+            charDisplayArea.appendChild(compareContainer);
+            document.getElementById('compare-button').addEventListener('click', performCharacterComparison);
+        }
+
+        function performCharacterComparison() {
+            const char2Input = document.getElementById('char2-search-input');
+            const char2Name = char2Input.value.trim().toLowerCase();
+            selectedChar2 = characterNameMap.get(char2Name);
+            const oldComparison = document.getElementById('comparison-results');
+            if (oldComparison) oldComparison.remove();
+            if (selectedChar1 && selectedChar2) {
+                renderComparison(selectedChar1, selectedChar2);
+            } else {
+                 const errorEl = document.createElement('p');
+                 errorEl.id = 'comparison-results';
+                 errorEl.className = 'text-center mt-4';
+                 errorEl.textContent = '> Second character not found.';
+                 charDisplayArea.appendChild(errorEl);
+            }
+        }
+
+        function renderComparison(char1, char2) {
+            let tableHTML = `
+                <thead class="bg-black/20">
+                    <tr>
+                        <th class="p-2 text-left font-eq text-lg">Stat</th>
+                        <th class="p-2 text-right font-eq text-lg">${char1.name}</th>
+                        <th class="p-2 text-right font-eq text-lg">${char2.name}</th>
+                    </tr>
+                </thead>
+                <tbody>`;
+            statsToDisplay.forEach(statKey => {
+                const val1 = parseInt(char1[statKey] || '0', 10), val2 = parseInt(char2[statKey] || '0', 10);
+                let class1 = 'stat-equal', class2 = 'stat-equal';
+                if (val1 > val2) { class1 = 'stat-higher'; class2 = 'stat-lower'; } 
+                else if (val2 > val1) { class2 = 'stat-higher'; class1 = 'stat-lower'; }
+                tableHTML += `
+                    <tr>
+                        <td class="p-2">${statLabels[statKey]}</td>
+                        <td class="p-2 text-right font-bold ${class1}">${val1.toLocaleString()}</td>
+                        <td class="p-2 text-right font-bold ${class2}">${val2.toLocaleString()}</td>
+                    </tr>`;
+            });
+            tableHTML += '</tbody>';
+            const container = document.createElement('div');
+            container.id = 'comparison-results';
+            container.className = 'eq-box p-2 mt-6 max-h-[60vh] overflow-y-auto';
+            const table = document.createElement('table');
+            table.className = 'w-full';
+            table.innerHTML = tableHTML;
+            container.appendChild(table);
+            charDisplayArea.appendChild(container);
+        }
+
+        // --- Leaderboards Functionality ---
+        function getMetricValue(char, key) {
+             if (key === 'all_resists') {
+                return (parseInt(char.MR_total, 10) || 0) +
+                       (parseInt(char.FR_total, 10) || 0) +
+                       (parseInt(char.CR_total, 10) || 0) +
+                       (parseInt(char.PR_total, 10) || 0) +
+                       (parseInt(char.DR_total, 10) || 0);
+            }
+             if (key === 'average_resists') {
+                const totalResists = (parseInt(char.MR_total, 10) || 0) +
+                       (parseInt(char.FR_total, 10) || 0) +
+                       (parseInt(char.CR_total, 10) || 0) +
+                       (parseInt(char.PR_total, 10) || 0) +
+                       (parseInt(char.DR_total, 10) || 0);
+                return Math.round(totalResists / 5);
+            }
+             if (key === 'arbitrary_max') {
+                 return (parseInt(char.STR_total, 10) || 0) +
+                       (parseInt(char.DEX_total, 10) || 0) +
+                       (parseInt(char.AGI_total, 10) || 0) +
+                       (parseInt(char.STA_total, 10) || 0) + 
+                       (parseInt(char.WIS_total, 10) || 0) +
+                       (parseInt(char.INT_total, 10) || 0) +
+                       (parseInt(char.MR_total, 10) || 0) +
+                       (parseInt(char.FR_total, 10) || 0) +
+                       (parseInt(char.CR_total, 10) || 0) +
+                       (parseInt(char.PR_total, 10) || 0) +
+                       (parseInt(char.DR_total, 10) || 0);
+            }
+            return parseInt(char[key] || '0', 10);
+        }
+        
+        function setupLeaderboardPage() {
+            leaderboardsContent.innerHTML = '';
+            
+            const container = document.createElement('div');
+            container.className = 'eq-box p-4';
+            
+            const sortedClasses = Array.from(characterClasses).sort();
+            
+            let metricOptionsHTML = Object.entries(leaderboardMetrics).map(([key, name]) => 
+                `<option value="${key}">${name}</option>`
+            ).join('');
+            
+            let levelOptionsHTML = '';
+            for (let i = 1; i <= 65; i++) {
+                levelOptionsHTML += `<option value="${i}" ${i === 65 ? 'selected' : ''}>${i}</option>`;
+            }
+
+            let classCheckboxesHTML = `
+                <div class="flex items-center gap-2">
+                    <input type="checkbox" id="class-filter-all" class="checkbox-custom" checked>
+                    <label for="class-filter-all" class="font-eq text-lg">All Classes</label>
+                </div>
+                <div id="leaderboard-class-filter-list" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2 mt-2 border-t pt-2" style="border-top-color: rgba(255, 153, 0, 0.4);">
+                    ${sortedClasses.map(c => `
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" id="class-filter-${c}" value="${c}" class="checkbox-custom class-filter-checkbox" checked>
+                            <label for="class-filter-${c}">${c}</label>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            container.innerHTML = `
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4 mb-6 flex-wrap">
+                    <div class="flex items-center gap-2">
+                        <label for="leaderboard-filter" class="font-eq text-lg">Leaderboard:</label>
+                        <select id="leaderboard-filter" class="eq-input p-2 rounded-none">${metricOptionsHTML}</select>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label for="leaderboard-level-filter" class="font-eq text-lg">Level:</label>
+                        <select id="leaderboard-level-filter" class="eq-input p-2 rounded-none">${levelOptionsHTML}</select>
+                    </div>
+                </div>
+                <div class="eq-box p-3 mb-6">
+                    ${classCheckboxesHTML}
+                </div>
+                <div id="leaderboard-table-container"></div>
+            `;
+            leaderboardsContent.appendChild(container);
+            
+            const metricFilter = document.getElementById('leaderboard-filter');
+            const levelFilter = document.getElementById('leaderboard-level-filter');
+            const allClassesCheckbox = document.getElementById('class-filter-all');
+            const classCheckboxes = document.querySelectorAll('.class-filter-checkbox');
+
+            const updateLeaderboardView = () => {
+                const selectedClasses = Array.from(classCheckboxes)
+                    .filter(cb => cb.checked)
+                    .map(cb => cb.value);
+
+                generateLeaderboard(metricFilter.value, selectedClasses, levelFilter.value);
+            };
+
+            metricFilter.addEventListener('change', updateLeaderboardView);
+            levelFilter.addEventListener('change', updateLeaderboardView);
+            
+            classCheckboxes.forEach(cb => cb.addEventListener('change', () => {
+                const allChecked = Array.from(classCheckboxes).every(c => c.checked);
+                allClassesCheckbox.checked = allChecked;
+                updateLeaderboardView();
+            }));
+
+            allClassesCheckbox.addEventListener('change', () => {
+                classCheckboxes.forEach(cb => cb.checked = allClassesCheckbox.checked);
+                updateLeaderboardView();
+            });
+            
+            updateLeaderboardView(); // Initial call
+        }
+
+        function generateLeaderboard(metricKey, classFilter, levelFilter) {
+            const container = document.getElementById('leaderboard-table-container');
+            if (!container) return;
+            
+            let filteredChars = [...characterDataForAnalytics];
+            
+            if (levelFilter) {
+                filteredChars = filteredChars.filter(char => parseInt(char.level, 10) === parseInt(levelFilter, 10));
+            }
+
+            if (classFilter.length > 0) {
+                filteredChars = filteredChars.filter(char => classFilter.includes(char.class));
+            } else {
+                // If no classes are checked, show no results
+                filteredChars = [];
+            }
+
+            const top100 = filteredChars
+                .sort((a, b) => getMetricValue(b, metricKey) - getMetricValue(a, metricKey))
+                .slice(0, 100);
+            
+            currentLeaderboardData = top100.map((char, index) => ({ 
+                ...char, 
+                rank: index + 1, 
+                metric: getMetricValue(char, metricKey) 
+            }));
+
+            const metricName = leaderboardMetrics[metricKey];
+            container.innerHTML = `
+                <div class="eq-box p-2 max-h-[60vh] overflow-y-auto">
+                    <table class="w-full">
+                        <thead class="sticky top-0">
+                            <tr>
+                                <th class="p-2 text-left font-eq text-lg sortable-header" data-sort-key="rank">Rank</th>
+                                <th class="p-2 text-left font-eq text-lg sortable-header" data-sort-key="name">Character</th>
+                                <th class="p-2 text-left font-eq text-lg sortable-header" data-sort-key="class">Class</th>
+                                <th class="p-2 text-right font-eq text-lg sortable-header" data-sort-key="metric">${metricName}</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>`;
+            
+            renderLeaderboardTableBody();
+
+            container.querySelectorAll('.sortable-header').forEach(th => {
+                th.addEventListener('click', () => {
+                    const key = th.dataset.sortKey;
+                    if (leaderboardSort.key === key) {
+                        leaderboardSort.direction = leaderboardSort.direction === 'asc' ? 'desc' : 'asc';
+                    } else {
+                        leaderboardSort.key = key;
+                        leaderboardSort.direction = 'desc';
+                    }
+                    renderLeaderboardTableBody();
+                });
+            });
+        }
+        
+        function renderLeaderboardTableBody() {
+            const container = document.getElementById('leaderboard-table-container');
+            if (!container) return;
+            const tbody = container.querySelector('tbody');
+            const thead = container.querySelector('thead');
+            tbody.innerHTML = '';
+            
+            const sortedData = sortData(currentLeaderboardData, leaderboardSort);
+            updateSortIndicators(thead, leaderboardSort);
+            
+            if (sortedData.length > 0) {
+                sortedData.forEach((char) => {
+                    const mageloLink = `<a href="${createMageloLink(char.name)}" target="_blank" rel="noopener noreferrer">${char.name}</a>`;
+                    const row = document.createElement('tr');
+                    // Removed level from the table body as it's now a filter
+                    row.innerHTML = `
+                        <td class="p-2 font-bold">${char.rank}</td>
+                        <td class="p-2">${mageloLink}</td>
+                        <td class="p-2">${char.class}</td>
+                        <td class="p-2 text-right font-bold">${char.metric.toLocaleString()}</td>`;
+                    tbody.appendChild(row);
+                });
+            } else {
+                tbody.innerHTML = `<tr><td colspan="4" class="text-center p-4">> No characters match selection.</td></tr>`;
+            }
+        }
+
+        // --- Fight Page Logic ---
+        const spellsByClass = {
+            'Wizard': [
+                { name: 'Frost Bolt', minLevel: 1, color: '#aaddff' }, { name: 'Fireball', minLevel: 10, color: '#ff8800' },
+                { name: 'Lightning Bolt', minLevel: 20, color: '#ffff00' }, { name: 'Ice Comet', minLevel: 49, color: '#ffffff' }
+            ],
+            'Magician': [
+                { name: 'Burst of Flame', minLevel: 1, color: '#ff6600' }, { name: 'Rain of Fire', minLevel: 20, color: '#ff4400' },
+                { name: 'Rain of Lava', minLevel: 55, color: '#cc2200' }
+            ],
+            'Necromancer': [
+                { name: 'Poison Bolt', minLevel: 1, color: '#00cc33' }, { name: 'Vampiric Embrace', minLevel: 15, color: '#990000' },
+                { name: 'Ignite Blood', minLevel: 51, color: '#ff0000' }
+            ],
+            'Enchanter': [
+                { name: 'Chaos Flux', minLevel: 1, color: '#cc66ff' }, { name: 'Mesmerize', minLevel: 10, color: '#ff99ff' },
+                { name: 'Mind Flay', minLevel: 45, color: '#ff00ff' }
+            ],
+            'Cleric': [
+                { name: 'Holy Might', minLevel: 1, color: '#ffffcc' }, { name: 'Smite', minLevel: 15, color: '#ffff99' },
+                { name: 'Wrath', minLevel: 50, color: '#ffffff' }
+            ],
+            'Druid': [
+                { name: 'Flame Lick', minLevel: 1, color: '#ffaa00' }, { name: 'Lightning Strike', minLevel: 20, color: '#ffff00' },
+                { name: 'Starfire', minLevel: 52, color: '#ccffff' }
+            ],
+            'Shaman': [
+                { name: 'Frost Strike', minLevel: 1, color: '#99ccff' }, { name: 'Plague', minLevel: 25, color: '#669900' },
+                { name: 'Curse of the Spirits', minLevel: 55, color: '#660066' }
+            ]
+        };
+
+        let particles = [];
+
+        function getFightItem(charData, type) {
+            const inventory = characterInventories[charData.id] || [];
+            
+            if (spellsByClass[charData.class] && type === 'attack' && Math.random() > 0.3) {
+                const availableSpells = spellsByClass[charData.class].filter(s => parseInt(charData.level) >= s.minLevel);
+                if (availableSpells.length > 0) {
+                    const spell = availableSpells[Math.floor(Math.random() * availableSpells.length)];
+                    return { name: spell.name, type: 'spell', color: spell.color };
+                }
+            }
+            
+            if (inventory.length === 0) {
+                 const defaultAction = type === 'attack' ? 'their bare hands' : 'a stern look';
+                 return { name: defaultAction, type: 'melee', color: `hsl(${Math.random() * 60}, 100%, 80%)` };
+            }
+            
+            let preferredSlots = type === 'attack' ? ['13', '14'] : ['7'];
+            let keywordRegex = type === 'attack' ? /sword|dagger|mace|staff|spear|axe|hammer|fist|blade|scythe|rapier/i : /shield|buckler|aegis|bulwark|bracer|gauntlet|vambrace/i;
+
+            const slotItem = inventory.find(item => preferredSlots.includes(item.slot_id));
+            if (slotItem) return { name: slotItem.item_name, type: 'melee', color: `hsl(${Math.random() * 60}, 100%, 80%)` };
+
+            const keywordItem = inventory.find(item => keywordRegex.test(item.item_name));
+            if (keywordItem) return { name: keywordItem.item_name, type: 'melee', color: `hsl(${Math.random() * 60}, 100%, 80%)` };
+            
+            const randomIndex = Math.floor(Math.random() * inventory.length);
+            return { name: inventory[randomIndex].item_name, type: 'melee', color: `hsl(${Math.random() * 60}, 100%, 80%)` };
+        }
+
+        function generateTaunt(attacker, defender) {
+            const inventory = characterInventories[defender.id] || [];
+            if (inventory.length === 0) return null;
+
+            const randomItem = inventory[Math.floor(Math.random() * inventory.length)];
+            const taunts = [
+                `${attacker.name} sneers, "You call that a ${randomItem.item_name}? My grandmother uses one as a paperweight!"`,
+                `${attacker.name} points at the ${randomItem.item_name} and laughs. "Did you find that in a pile of refuse?"`,
+                `${attacker.name} chuckles. "I've seen goblins with a better ${randomItem.item_name} than that."`,
+                `"${defender.name}! Your ${randomItem.item_name} looks like it's about to fall apart!" shouts ${attacker.name}.`,
+                `"Is that a ${randomItem.item_name} or are you just happy to see me lose?" taunts ${attacker.name}.`,
+                `${attacker.name} yells, "My pet rock hits harder than you!"`,
+                `"${defender.name}, you fight like a dairy farmer!"`,
+                `"I could block your attacks with a wet noodle," says ${attacker.name} nonchalantly.`,
+                `"Are you even trying, or did you forget to click your attack button?" asks ${attacker.name}.`,
+                `"That's not a weapon, it's a letter opener," ${attacker.name} scoffs.`,
+                `"You call that magic? I've seen more impressive sparks from flint and steel."`,
+                `${attacker.name} yawns. "Are we going to fight or trade recipes?"`,
+                `"By the gods, your gear is hideous! Let me put you out of your misery."`,
+                `"You swing like a halfling with vertigo," ${attacker.name} observes.`,
+                `"Was that an attack or did you just trip?"`
+            ];
+            return taunts[Math.floor(Math.random() * taunts.length)];
+        }
+
+
+        function getAttackStat(char) {
+            const c = char.class;
+            if (['Warrior', 'Monk', 'Rogue', 'Ranger', 'Paladin', 'Shadow Knight', 'Bard', 'Beastlord'].includes(c)) {
+                return parseInt(char.STR_total, 10);
+            }
+            if (['Wizard', 'Magician', 'Necromancer', 'Enchanter'].includes(c)) {
+                return parseInt(char.INT_total, 10);
+            }
+            if (['Cleric', 'Druid', 'Shaman'].includes(c)) {
+                return parseInt(char.WIS_total, 10);
+            }
+            return parseInt(char.DEX_total, 10);
+        }
+
+        function logMessage(msg, className = '') {
+            const p = document.createElement('p');
+            p.textContent = `> ${msg}`;
+            if (className) {
+                p.className = className;
+            }
+            fightLog.appendChild(p);
+            fightLog.scrollTop = fightLog.scrollHeight;
+        }
+
+        function animateBattle(effects) {
+            cancelAnimationFrame(animationFrameId);
+            particles = particles.concat(effects);
+            
+            function animationLoop() {
+                ctx.clearRect(0, 0, battleCanvas.width, battleCanvas.height);
+                
+                particles.forEach((p, index) => {
+                    p.update();
+                    p.draw();
+                    if (p.life <= 0) {
+                        particles.splice(index, 1);
+                    }
+                });
+
+                if (particles.length > 0) {
+                    animationFrameId = requestAnimationFrame(animationLoop);
+                }
+            }
+            animationLoop();
+        }
+
+        function createEffect(type, fromX, fromY, toX, toY, color = '#ffffff', isCrit = false) {
+            const effects = [];
+            const particleCount = isCrit ? 50 : (type === 'melee' ? 8 : 25);
+            
+            for(let i = 0; i < particleCount; i++) {
+                let effect;
+                const life = isCrit ? 60 : 40;
+
+                if (type === 'melee' || isCrit) { // Slash / Explosion
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = 2 + Math.random() * (isCrit ? 8 : 4);
+                     effect = {
+                        x: toX, y: toY, 
+                        vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+                        life: life * 0.5,
+                        color: `hsl(${Math.random() * 360}, 100%, 75%)`
+                    };
+                } else { // Spell
+                    const angle = Math.atan2(toY - fromY, toX - fromX) + (Math.random() - 0.5) * 0.7;
+                    const speed = 6 + Math.random() * 8;
+                    effect = {
+                        x: fromX, y: fromY,
+                        vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+                        life: life,
+                        color: color,
+                    };
+                }
+                
+                effect.draw = function() { ctx.fillStyle = this.color; ctx.globalAlpha = this.life / life; ctx.fillRect(this.x, this.y, 4, 4); ctx.globalAlpha = 1.0;};
+                effect.update = function() { this.x += this.vx; this.y += this.vy; this.life--; };
+                effects.push(effect);
+            }
+            return effects;
+        }
+
+        async function startFight() {
+             fightButton.disabled = true;
+             winnerDisplay.textContent = '';
+             fightLog.innerHTML = '';
+             
+             const char1Name = player1Input.value.trim().toLowerCase();
+             const char2Name = player2Input.value.trim().toLowerCase();
+
+             const p1Data = characterNameMap.get(char1Name);
+             const p2Data = characterNameMap.get(char2Name);
+
+             if (!p1Data || !p2Data) {
+                 logMessage("ERROR: Both characters must be selected.");
+                 fightButton.disabled = false;
+                 return;
+             }
+             
+             fightArena.classList.remove('hidden');
+
+             let p1 = { 
+                 data: p1Data,
+                 id: p1Data.id, name: p1Data.name, 
+                 hp: parseInt(p1Data.STA_total, 10) * 10, 
+                 maxHp: parseInt(p1Data.STA_total, 10) * 10, 
+                 attack: getAttackStat(p1Data), 
+                 critChance: parseInt(p1Data.crit_hit_chance, 10) || 0,
+                 arbitraryMax: getMetricValue(p1Data, 'arbitrary_max')
+             };
+             let p2 = { 
+                 data: p2Data,
+                 id: p2Data.id, name: p2Data.name, 
+                 hp: parseInt(p2Data.STA_total, 10) * 10, 
+                 maxHp: parseInt(p2Data.STA_total, 10) * 10, 
+                 attack: getAttackStat(p2Data), 
+                 critChance: parseInt(p2Data.crit_hit_chance, 10) || 0,
+                 arbitraryMax: getMetricValue(p2Data, 'arbitrary_max')
+            };
+             
+             logMessage(`${p1.name} vs ${p2.name} - The fight begins!`);
+
+             let attacker = p1;
+             let defender = p2;
+             
+             const battleInterval = setInterval(() => {
+                if (attacker.hp <= 0 || defender.hp <= 0) {
+                     clearInterval(battleInterval);
+                     const winner = attacker.hp > 0 ? attacker : defender;
+                     logMessage(`${winner === attacker ? defender.name : attacker.name} has been defeated!`);
+                     winnerDisplay.textContent = `${winner.name} is victorious!`;
+                     fightButton.disabled = false;
+                     return;
+                 }
+                 
+                 let damageModifier = 1.0;
+                 let eventMessage = null;
+                 let isBlocked = false;
+                 let isCrit = false;
+
+                 if (Math.random() < 0.20) {
+                    const taunt = generateTaunt(attacker, defender);
+                    if (taunt) logMessage(taunt);
+                 }
+
+                 if (Math.random() < 0.25) {
+                     const totalArbitrary = attacker.arbitraryMax + defender.arbitraryMax;
+                     const attackerChance = totalArbitrary > 0 ? attacker.arbitraryMax / totalArbitrary : 0.5;
+
+                     if (Math.random() < attackerChance) {
+                         damageModifier = 1.5;
+                         eventMessage = `${attacker.name} feels a surge of power!`;
+                     } else {
+                         isBlocked = true;
+                     }
+                 }
+                 
+                 if(eventMessage) {
+                     logMessage(eventMessage);
+                 }
+                 
+                 if (Math.random() < 0.20) {
+                     damageModifier *= 3;
+                     isCrit = true;
+                 }
+
+                 const attackAction = getFightItem(attacker.data, 'attack');
+                 
+                 if (isBlocked) {
+                    const blockItem = getFightItem(defender.data, 'block');
+                    logMessage(`${defender.name} blocks ${attacker.name}'s attack with a ${blockItem.name}!`);
+                 } else {
+                    const baseDamage = (attacker.attack / 10 + Math.random() * (attacker.attack / 5));
+                    const damage = Math.floor((baseDamage * damageModifier) * 5);
+                    defender.hp -= damage;
+
+                    if (isCrit) {
+                        logMessage(`CRITICAL HIT! ${attacker.name}'s ${attackAction.name} devastates ${defender.name} for ${damage} damage!`, 'critical-hit');
+                    } else {
+                        logMessage(`${attacker.name} uses ${attackAction.name}, hitting ${defender.name} for ${damage} damage! [${defender.name} HP: ${Math.max(0, defender.hp)}/${defender.maxHp}]`);
+                    }
+                 }
+                 
+                const p1Pos = {x: battleCanvas.width * 0.2, y: battleCanvas.height / 2};
+                const p2Pos = {x: battleCanvas.width * 0.8, y: battleCanvas.height / 2};
+                
+                const from = attacker === p1 ? p1Pos : p2Pos;
+                const to = defender === p1 ? p1Pos : p2Pos;
+                animateBattle(createEffect(attackAction.type, from.x, from.y, to.x, to.y, attackAction.color, isCrit));
+                
+                 if (defender.hp <= 0) {
+                     clearInterval(battleInterval);
+                     logMessage(`${defender.name} has been defeated!`);
+                     winnerDisplay.textContent = `${attacker.name} is victorious!`;
+                     fightButton.disabled = false;
+                 } else {
+                     [attacker, defender] = [defender, attacker];
+                 }
+
+             }, 600);
+        }
+
+        function selectRandomPlayer(inputElement) {
+            if (characterArray.length > 0) {
+                const randomIndex = Math.floor(Math.random() * characterArray.length);
+                inputElement.value = characterArray[randomIndex].name;
+            }
+        }
+
+        // --- Navigation Logic ---
+        function switchPage(pageToShow) {
+            const pages = {
+                search: pageSearch, analytics: pageAnalytics, 
+                experimental: pageExperimental, leaderboards: pageLeaderboards,
+                fight: pageFight
+            };
+            const navs = {
+                search: navSearch, analytics: navAnalytics, 
+                experimental: navExperimental, leaderboards: navLeaderboards,
+                fight: navFight
+            };
+
+            for (const page in pages) {
+                pages[page].classList.add('hidden');
+                navs[page].classList.remove('active');
+            }
+            
+            pages[pageToShow].classList.remove('hidden');
+            navs[pageToShow].classList.add('active');
+        }
+        
+        // --- Event Listeners ---
+        navSearch.addEventListener('click', () => switchPage('search'));
+        navAnalytics.addEventListener('click', () => switchPage('analytics'));
+        navExperimental.addEventListener('click', () => switchPage('experimental'));
+        navLeaderboards.addEventListener('click', () => switchPage('leaderboards'));
+        navFight.addEventListener('click', () => switchPage('fight'));
+
+        themeSelector.addEventListener('change', (e) => {
+            applyTheme(e.target.value);
+        });
+
+        serverSelector.addEventListener('change', (e) => {
+            const server = e.target.value;
+            localStorage.setItem('takp-server', server);
+            loadServerData(server);
+        });
+
+        function applyTheme(themeName) {
+            document.body.className = 'p-4 md:p-8'; // Reset classes
+            document.body.classList.add(themeName);
+            localStorage.setItem('takp-theme', themeName);
+        }
+
+        searchButton.addEventListener('click', performSearch);
+        searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') performSearch(); });
+        charSearchButton.addEventListener('click', performCharacterSearch);
+        charSearchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') performCharacterSearch(); });
+        
+        searchResultsThead.addEventListener('click', (e) => {
+            if (e.target.matches('.sortable-header')) {
+                const key = e.target.dataset.sortKey;
+                if (itemSearchSort.key === key) {
+                    itemSearchSort.direction = itemSearchSort.direction === 'asc' ? 'desc' : 'asc';
+                } else {
+                    itemSearchSort.key = key;
+                    itemSearchSort.direction = (key === 'count') ? 'desc' : 'asc';
+                }
+                renderItemSearchResults();
+            }
+        });
+        
+        fightButton.addEventListener('click', startFight);
+        random1Button.addEventListener('click', () => selectRandomPlayer(player1Input));
+        random2Button.addEventListener('click', () => selectRandomPlayer(player2Input));
+
+
+        // --- Start the application ---
+        function startApp() {
+            const savedServer = localStorage.getItem('takp-server') || 'TAKP';
+            serverSelector.value = savedServer;
+            loadServerData(savedServer);
+        }
+
+        startApp();
+
+    </script>
+</body>
+</html>
+
